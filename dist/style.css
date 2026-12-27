@@ -445,13 +445,13 @@ html, body {
   pointer-events: none;
 }
 
-/* Full Left-Half Floating Joystick Touch Capture Zone */
+/* Wide Left Two-Thirds Follow-Anchor Joystick Touch Surface */
 .joy-touch-layer {
   position: fixed;
   left: 0;
   top: 76px;
   bottom: 0;
-  width: 48vw;
+  width: 68vw;
   z-index: 15;
   pointer-events: auto;
   touch-action: none;
@@ -779,6 +779,13 @@ body[data-ctrl="drag"] #joystick-base { display: none; }
   opacity: 0.86;
   transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
 }
+/* Generous invisible thumb hit halo so panic dashes NEVER miss! */
+.dash-dial::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
 .dash-dial:active, .dash-dial.pressed {
   transform: scale(0.91);
   opacity: 1;
@@ -903,6 +910,23 @@ body[data-ctrl="drag"] #joystick-base { display: none; }
   display: flex; flex-direction: column; gap: 6px;
 }
 .atlas-card.unseen { opacity: 0.45; }
+.atlas-card.seen { cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease; }
+.atlas-card.seen:hover, .atlas-card.expanded { border-color: rgba(228, 200, 139, 0.45); background: rgba(228, 200, 139, 0.06); }
+.atlas-detail {
+  display: none;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--champagne);
+  padding: 4px 0 2px;
+  border-top: 1px dashed rgba(228, 200, 139, 0.22);
+}
+.atlas-card.expanded .atlas-detail { display: flex; }
+.res-highlights {
+  margin: -10px 0 16px;
+  font: 400 12px var(--serif);
+  letter-spacing: 0.12em;
+  color: var(--champagne);
+}
 .atlas-card.unseen img { filter: brightness(0.18) contrast(1.4); }
 .atlas-top { display: flex; align-items: center; gap: 10px; }
 .atlas-top img { width: 64px; height: 36px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.75)); }

@@ -1,4 +1,4 @@
-const CACHE = 'abyss-frenzy-3d-v10';
+const CACHE = 'abyss-frenzy-3d-v12';
 self.oninstall = (e) => e.waitUntil(self.skipWaiting());
 self.onactivate = (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('abyss-frenzy-3d-') && k !== CACHE) await caches.delete(k);
