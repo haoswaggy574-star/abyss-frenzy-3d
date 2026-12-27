@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#147392"/>
+      <stop offset="100%" stop-color="#041826"/>
+    </radialGradient>
+    <linearGradient id="fish" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB347"/>
+      <stop offset="100%" stop-color="#E85826"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#8FF0FF" stroke-opacity="0.45" stroke-width="5"/>
+  <path d="M58 128 C74 86, 134 74, 178 106 L204 82 L196 128 L204 174 L178 150 C134 182, 74 170, 58 128 Z" fill="url(#fish)"/>
+  <path d="M114 86 C122 114, 122 142, 114 170" stroke="#FFF8EC" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="88" cy="118" r="9" fill="#081C28"/>
+  <circle cx="85" cy="115" r="3" fill="#FFFFFF"/>
+</svg>

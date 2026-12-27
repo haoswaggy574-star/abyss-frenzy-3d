@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#051926" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="深海吞噬" />
+  <title>深海吞噬 · 3D 海洋生态大鱼吃小鱼</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+  <link rel="stylesheet" href="./style.css" />
+
+  
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="深海吞噬 3D 大鱼吃小鱼"></canvas>
+  <div id="frenzy-vignette" aria-hidden="true"></div>
+  <div id="danger-vignette" aria-hidden="true"></div>
+  <div id="hit-flash" aria-hidden="true"></div>
+  <div id="warning-layer" aria-hidden="true"></div>
+  <div id="floating-layer" aria-hidden="true"></div>
+
+  <!-- Cinematic Deep-Dive Transition Curtain -->
+  <div id="dive-curtain" class="dive-curtain" aria-hidden="true">
+    <div class="dive-inner">
+      <div class="dive-kicker" id="dive-kicker">CORAL LAGOON · DEPTH 0018M</div>
+      <div class="dive-heading" id="dive-heading">第 01 关 · 浅滩初潜</div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Milestone / Boss Banner & Achievement Toast -->
+  <div id="milestone-banner" class="milestone-banner" aria-hidden="true">
+    <div class="ms-kicker" id="ms-kicker">EVOLUTION</div>
+    <div class="ms-title" id="ms-title">成鱼蜕变 · 解锁中鱼</div>
+  </div>
+  <div id="ach-toast" class="ach-toast" aria-hidden="true">
+    <span class="ach-star">✦</span>
+    <span class="ach-text"><small>达成勋章</small><b id="ach-title">初潜珊瑚</b></span>
+  </div>
+  <div id="portrait-tip" class="portrait-tip hidden">
+    <span>横屏潜海视野更广</span>
+    <button id="btn-dismiss-portrait" aria-label="关闭提示">×</button>
+  </div>
+
+  <!-- Quiet Always-On Creator Signature -->
+  <div class="creator-watermark" aria-hidden="true">创作者 · 郝煜伽</div>
+
+  <!-- Minimalist Deep-Water Loader -->
+  <div id="loading-screen">
+    <div class="loader-wrap">
+      <div class="loader-line"></div>
+      <div class="loader-title">深海吞噬</div>
+      <div class="loader-sub" id="loader-sub">正在潜入珊瑚海域…</div>
+    </div>
+  </div>
+
+  <!-- Full-Bleed Cinema Home Screen (Zero Boxed Card — Living 3D Ocean Is The Hero) -->
+  <section id="home-screen" class="home-screen">
+    <div class="home-top-meta">
+      <button class="meta-chip" id="btn-home-diff" title="切换难度">经典进阶</button>
+      <span class="meta-sep"></span>
+      <span class="meta-stars" id="home-stars-total">★ 0 / 120</span>
+      <button class="ghost-icon-btn" id="btn-home-sound" title="音乐与音效开关" aria-label="音效开关"></button>
+    </div>
+
+    <div class="home-hero">
+      <div class="home-coords">
+        <span class="coord-rule"></span>
+        <span>DEPTH 0018M · FIVE REALMS · 40 STAGES</span>
+      </div>
+      <h1 class="home-title">深海吞噬</h1>
+      <div class="home-credit">3D 经典海洋生存吞噬　·　创作者 郝煜伽</div>
+
+      <div class="home-actions">
+        <button class="primary-dive-btn" id="btn-home-play">
+          <span id="home-play-label">开始潜海</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="10" x2="16" y2="10" /><polyline points="11 5 16 10 11 15" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="home-nav" aria-label="游戏模式">
+        <button class="nav-item" id="btn-home-levels">海域航图</button>
+        <button class="nav-item" id="btn-home-daily">每日深海</button>
+        <button class="nav-item" id="btn-home-endless">无尽深渊</button>
+        <button class="nav-item" id="btn-home-atlas">生物图鉴</button>
+        <button class="nav-item" id="btn-home-guide">操控设置</button>
+      </nav>
+      <div class="home-record" id="home-best-score"></div>
+    </div>
+  </section>
+
+  <!-- Featherlight Borderless In-Game Marine HUD -->
+  <div id="hud-play" class="hud-layer hidden">
+    <!-- Full Left-Half Floating Joystick Touch Surface -->
+    <div class="joy-touch-layer" id="joystick-zone" aria-label="游动操控区"></div>
+
+    <header class="top-bar">
+      <div class="top-left">
+        <button class="ghost-icon-btn" id="btn-home-back" title="返回首页" aria-label="返回首页">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button class="stage-heading" id="btn-levels" title="切换关卡">
+          <span class="stage-num" id="hud-lv-num">01</span>
+          <span class="stage-name-col">
+            <b id="hud-lv-name">浅滩初潜</b>
+            <small id="hud-depth">珊瑚浅滩 · 18M</small>
+          </span>
+        </button>
+        <div class="lives-row" id="lives-box" aria-label="生命"></div>
+      </div>
+
+      <!-- Classic Feeding Frenzy Growth Rail + Real 3D Fish Portrait "MENU / 可食图谱" -->
+      <div class="top-center">
+        <div class="growth-bar-row">
+          <span class="stage-label" id="stage-tag">幼鱼</span>
+          <div class="growth-rail">
+            <div class="growth-fill" id="growth-fill" style="width:0%"></div>
+            <i class="rail-tick" style="left:26%"></i>
+            <i class="rail-tick" style="left:56%"></i>
+          </div>
+          <span class="frenzy-inline" id="frenzy-wrap">
+            <span class="frenzy-label" id="frenzy-label">狂热</span>
+            <span class="frenzy-rail"><span class="frenzy-fill" id="frenzy-fill" style="width:0%"></span></span>
+          </span>
+        </div>
+
+        <div class="food-chain-row" id="menu-strip" aria-label="可捕食鱼类菜单"></div>
+      </div>
+
+      <div class="top-right">
+        <div class="buff-row" id="buff-row"></div>
+        <span class="combo-pill" id="combo-pill"></span>
+        <div class="score-readout" id="score-text">0</div>
+        <button class="ghost-icon-btn" id="btn-settings" title="操控与难度" aria-label="操控与难度">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="8" x2="20" y2="8" /><circle cx="9" cy="8" r="2.2" fill="currentColor" />
+            <line x1="4" y1="16" x2="20" y2="16" /><circle cx="15" cy="16" r="2.2" fill="currentColor" />
+          </svg>
+        </button>
+        <button class="ghost-icon-btn" id="btn-pause" title="暂停" aria-label="暂停">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="9" y1="6" x2="9" y2="18" /><line x1="15" y1="6" x2="15" y2="18" />
+          </svg>
+        </button>
+        <button class="ghost-icon-btn" id="btn-sound" title="音效" aria-label="音效"></button>
+      </div>
+    </header>
+
+    <div class="hint-banner" id="hint-pill"></div>
+
+    <!-- Whisper-Light Floating Compass Joystick + Right Dash/Suction Dial -->
+    <div class="joystick-base" id="joystick-base" aria-hidden="true">
+      <span class="compass-tick t-n"></span>
+      <span class="compass-tick t-s"></span>
+      <span class="compass-tick t-w"></span>
+      <span class="compass-tick t-e"></span>
+      <div class="joystick-knob" id="joystick-knob"></div>
+    </div>
+
+    <div class="right-ctrl-group">
+      <button class="dash-dial" id="btn-dash" title="短按冲刺 / 长按吸鱼">
+        <svg class="stamina-svg" viewBox="0 0 64 64">
+          <circle class="stamina-bg" cx="32" cy="32" r="29" />
+          <circle class="stamina-arc" id="stamina-arc" cx="32" cy="32" r="29" />
+        </svg>
+        <svg class="dash-glyph" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="13 17 18 12 13 7" /><polyline points="6 17 11 12 6 7" />
+        </svg>
+        <span class="dash-caption">冲刺</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Refined Editorial Modal Sheet -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title">深海吞噬</h2>
+        <button class="modal-close" id="modal-close" aria-label="关闭">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="./ocean-BBP4E577.js"></script>
+</body>
+</html>

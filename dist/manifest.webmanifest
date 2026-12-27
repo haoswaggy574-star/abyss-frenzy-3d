@@ -1,0 +1,15 @@
+{
+  "name": "深海吞噬 · 3D 经典大鱼吃小鱼",
+  "short_name": "深海吞噬",
+  "description": "3D 经典深海大鱼吃小鱼手机小游戏 · 创作者 郝煜伽",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#041624",
+  "theme_color": "#062233",
+  "icons": [
+    { "src": "./assets/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
