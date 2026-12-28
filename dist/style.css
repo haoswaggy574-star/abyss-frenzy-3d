@@ -445,18 +445,30 @@ html, body {
   pointer-events: none;
 }
 
-/* Wide Left Two-Thirds Follow-Anchor Joystick Touch Surface */
+/* Left Half Floating-Locked Joystick Touch Surface (Brawl Stars / Hungry Shark style) */
 .joy-touch-layer {
   position: fixed;
   left: 0;
   top: 76px;
   bottom: 0;
-  width: 68vw;
+  width: 62vw;
+  z-index: 15;
+  pointer-events: auto;
+  touch-action: none;
+}
+/* Right Blind-Touch Boost/Suction Surface (Hungry Shark style) */
+.dash-touch-layer {
+  position: fixed;
+  right: 0;
+  top: 76px;
+  bottom: 0;
+  width: 36vw;
   z-index: 15;
   pointer-events: auto;
   touch-action: none;
 }
 body[data-ctrl="drag"] .joy-touch-layer,
+body[data-ctrl="drag"] .dash-touch-layer,
 body[data-ctrl="drag"] #joystick-base { display: none; }
 
 .top-bar {
